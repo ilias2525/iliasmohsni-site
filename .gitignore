@@ -1,0 +1,16 @@
+#Pour l'instant on ignore les photos/videos pour alleger le repo pcq MH va devoir allonger des tals
+
+# Local folders
+docu/
+
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.jpg
+assets/
+assets/
+assets/
+
+node_modules/
+.DS_Store

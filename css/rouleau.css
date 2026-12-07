@@ -1,0 +1,204 @@
+/* ==========================================================
+   ROULEAU (voir js/rouleau.js)
+   Ne s'applique que quand le script a ajouté la classe .rouleau-on
+   sur <body> (page d'accueil). Les autres pages ne sont pas touchées.
+   .rouleau-mobile = téléphone (vidéos verticales)
+   .rouleau-ordi   = ordinateur (vidéos horizontales)
+   ========================================================== */
+
+/* Les anciennes sections sont remplacées par le rouleau */
+body.rouleau-on main > section { display: none !important; }
+body.rouleau-on { overflow: hidden; }
+
+/* Bandeau des catégories, sous l'en-tête existant (logo, Work, About, Contact) */
+body.rouleau-on #rouleau-menu {
+  position: fixed;
+  z-index: 9;
+  top: 0; left: 0; right: 0;
+  padding: 80px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: linear-gradient(rgb(4, 14, 2) 80%, rgba(4, 14, 2, 0));
+  font-family: var(--body-font);
+  color: rgb(222, 221, 201);
+  pointer-events: none;
+}
+body.rouleau-on #rouleau-menu li { pointer-events: auto; }
+
+#rouleau-active {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  height: 1.2em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#rouleau-active b { display: inline-block; font-weight: inherit; }
+
+#rouleau-others {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  transition: opacity .2s;
+}
+#rouleau-others.fade { opacity: 0; }
+#rouleau-others li {
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.45;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transform-origin: 100% 50%;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s, opacity .35s, text-shadow .35s;
+}
+/* Survol : la catégorie visée grossit, les autres se floutent (visible avec une souris) */
+#rouleau-others:hover li { filter: blur(1.6px); opacity: .45; }
+#rouleau-others li:hover { filter: none; opacity: 1; transform: scale(1.18); text-shadow: 0 0 12px rgba(222, 221, 201, .55); }
+
+/* Le rouleau */
+#rouleau {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;   /* chaque geste amène une vidéo au centre, en un seul mouvement */
+  scrollbar-width: none;
+  background: rgb(4, 14, 2);
+}
+#rouleau::-webkit-scrollbar { display: none; }
+#rouleau-col { padding: 50vh 0; }
+
+.rouleau-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 18px;
+  background: rgb(18, 30, 16);
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;          /* une vidéo à la fois, même avec un geste rapide */
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.rouleau-tile.first:not(:first-child) { margin-top: 44px; }
+
+.rouleau-tile > video,
+.rouleau-tile > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* Vidéo dont le format ne correspond pas au cadre : affichée en entier */
+.rouleau-tile video.entier { object-fit: contain; background: #000; }
+
+/* Lignes Brandt mobile : les 3 images empilées */
+.rouleau-stack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+}
+.rouleau-stack img { width: 100%; height: auto; max-height: 33%; object-fit: contain; display: block; }
+
+/* Lignes Brandt ordinateur : les 2 vidéos côte à côte */
+.rouleau-multi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: #000;
+}
+.rouleau-multi video { height: 100%; width: auto; max-width: 50%; object-fit: contain; display: block; pointer-events: none; }
+
+/* Titre du projet, avec la main animée du site quand le projet a une page */
+.rouleau-title {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 10px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--body-font);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: rgb(243, 247, 231);
+  text-shadow: 0 0 8px rgba(4, 14, 2, .8);
+  opacity: 0;
+  transition: opacity .35s;
+}
+.rouleau-tile.au-centre .rouleau-title { opacity: 1; }
+.rouleau-title .clickable-link-icon { width: 22px; height: 22px; margin-top: 4px; }
+
+/* ---------- Ordinateur ---------- */
+body.rouleau-ordi .rouleau-tile { aspect-ratio: 16 / 9; }
+body.rouleau-ordi #rouleau-menu { padding-left: 2.5rem; padding-right: 5.5rem; background: none; }
+body.rouleau-ordi #rouleau-active { font-size: 1.1rem; }
+body.rouleau-ordi #rouleau-others li { font-size: .8rem; }
+body.rouleau-ordi .rouleau-title { left: 18px; bottom: 16px; font-size: 1.2rem; gap: 10px; }
+body.rouleau-ordi .rouleau-title .clickable-link-icon { width: 30px; height: 30px; }
+
+
+/* ---------- Rouleau courbé ---------- */
+/* Ombre sur les parties qui s'enroulent (valeurs calculées par le script) */
+.rouleau-tile::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom,
+    rgba(0, 0, 0, var(--ombre-haut, 0)) var(--ombre-y0, 0px),
+    rgba(0, 0, 0, 0) calc(var(--ombre-y0, 0px) + (var(--ombre-y1, 100%) - var(--ombre-y0, 0px)) * .45),
+    rgba(0, 0, 0, 0) calc(var(--ombre-y0, 0px) + (var(--ombre-y1, 100%) - var(--ombre-y0, 0px)) * .55),
+    rgba(0, 0, 0, var(--ombre-bas, 0)) var(--ombre-y1, 100%));
+}
+.rouleau-title { z-index: 2; }
+
+/* Grand titre du projet qui défile derrière les vidéos */
+body.rouleau-titre #rouleau { background: transparent; }
+body.rouleau-titre .rouleau-title { display: none; }
+#rouleau-bigtitle {
+  position: fixed; z-index: 0; left: -10vw; right: -10vw; top: 50%; height: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-family: var(--body-font);
+  color: rgb(222, 221, 201);
+  line-height: 1;
+  transition: opacity .3s;
+}
+#rouleau-bigtitle .ligne { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
+#rouleau-bigtitle .piste { display: flex; white-space: nowrap; will-change: transform; }
+#rouleau-bigtitle .u { display: inline-flex; align-items: center; }
+#rouleau-bigtitle b { font-weight: 900; letter-spacing: -0.02em; padding: 0 .28em; }
+#rouleau-bigtitle .l { display: inline-block; }
+#rouleau-bigtitle i { font-style: normal; font-weight: 200; opacity: .45; }
+/* Lumière : le texte est atténué, il s'allume autour de la souris */
+#rouleau-bigtitle.attenue .l { opacity: .3; }
+
+/* Main animée près de la vidéo principale (le dessin et son animation sont ceux du site) */
+#rouleau-main {
+  position: fixed; z-index: 5; left: 0; top: 0;
+  width: 44px; height: 44px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s;
+  -webkit-tap-highlight-color: transparent;
+}
+#rouleau-main.visible { opacity: 1; pointer-events: auto; }
+#rouleau-main img { width: 100%; height: 100%; margin: 0; display: block; filter: drop-shadow(0 0 6px rgba(4, 14, 2, .7)); }
+body.rouleau-mobile #rouleau-main { width: 34px; height: 34px; }
+
