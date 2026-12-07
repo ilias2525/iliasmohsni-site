@@ -33,7 +33,8 @@
   // Ordinateur : le rouleau occupe toute la hauteur de l'écran (la vidéo précédente monte jusqu'en haut),
   // la vidéo principale est plus grande et les voisines un peu plus petites
   const D_MAIN = 1.15;  // hauteur de la vidéo principale par rapport au rayon (ordinateur)
-  const D_SIDE = 0.82;  // taille des vidéos précédente et suivante par rapport à la principale (ordinateur)
+  const D_SIDE = 0.82;
+  const M_PEEK = 20;    // mobile : hauteur visible de la vidéo précédente et de la vidéo suivante (la principale prend le reste)  // taille des vidéos précédente et suivante par rapport à la principale (ordinateur)
   const G_BOW = 32;     // bombé maximal des bords pendant le défilement (% de la largeur, de chaque côté)
   const G_SHADE = 0.6;  // ombre maximale sur les parties qui s'enroulent
   const POINTER = 'https://pub-a10275f333c642cb944fe34bf2332caa.r2.dev/icons/gros%20doigt.svg';
@@ -141,7 +142,8 @@
       const top = MOBILE ? headBottom : 0;
       R = (vh - top) / 2;
       cy = top + R;
-      let h = (MOBILE ? G_MAIN : D_MAIN) * R;
+      // Mobile : la vidéo principale prend toute la hauteur disponible, moins un bout de la précédente et de la suivante
+      let h = MOBILE ? ((vh - top) - 2 * (M_PEEK + G_GAP)) / G_ZOOM : D_MAIN * R;
       const maxW = MOBILE ? vw - 40 : vw * 0.8;
       if (h / RATIO > maxW) h = maxW * RATIO;
       FLATH = h / 2 + G_GAP / 2;     // la vidéo principale reste à plat, en entier
