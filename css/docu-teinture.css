@@ -118,8 +118,26 @@ header {
 	text-align: end;
 	width: 50%;
 	margin: 1.5rem 0rem 1.5rem 0;
-	letter-spacing: 2px;
-	font-weight: 600;
 }
 /* Lignes séparées (crédits) : interlignage resserré */
 .teinture-credit p { margin: .3em 0; }
+
+/* ---------- Crédits : rôle atténué, nom en clair, interlettrage resserré ---------- */
+.credit, .teinture-credit, .credit-ligne {
+  letter-spacing: .02em;
+  line-height: 1.45;
+}
+.credit p, .teinture-credit p { margin: .2em 0; }
+.credit .credit-titre {
+  font-size: .72em;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  opacity: .55;
+  margin-bottom: .8em;
+}
+.credit .role, .teinture-credit .role, .credit-ligne .role {
+  font-weight: 400;
+  opacity: .6;
+  margin-right: .45em;
+}
+.credit .nom, .teinture-credit .nom, .credit-ligne .nom { font-weight: 500; white-space: nowrap; }
