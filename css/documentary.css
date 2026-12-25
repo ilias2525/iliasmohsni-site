@@ -397,3 +397,5 @@ input[type="range"].progressBar {
   letter-spacing: 2px;
   font-weight: 700;
 }
+/* Lignes séparées (lieu, dates) : interlignage resserré */
+.doc-preambule p { margin: .3em 0; }

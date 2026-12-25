@@ -136,3 +136,7 @@ header {
 }
 
  
+/* Lignes séparées (lieu, date, crédits) : interlignage resserré */
+.description > .location,
+.description > .date { margin: .3em 0; }
+.credit p { margin: .3em 0; }

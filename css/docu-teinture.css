@@ -121,3 +121,5 @@ header {
 	letter-spacing: 2px;
 	font-weight: 600;
 }
+/* Lignes séparées (crédits) : interlignage resserré */
+.teinture-credit p { margin: .3em 0; }
